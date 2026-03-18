@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>键盘控制笔画｜交互式书写</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="top">
+        <div class="brand">
+          <div id="appTitle" class="title">键盘控制笔画</div>
+          <div id="appSubtitle" class="subtitle">触控板/鼠标在写字区书写，笔画风格由按键实时决定</div>
+        </div>
+        <div class="actions">
+          <div class="langRow" role="group" aria-label="Language">
+            <button id="langZh" class="langBtn isActive" type="button">中文</button>
+            <button id="langEn" class="langBtn" type="button">English</button>
+          </div>
+          <button id="btnClearPad" type="button">清空写字区</button>
+          <button id="btnClearPage" type="button">清空成品</button>
+          <button id="btnLayout" type="button">布局：4块</button>
+          <button id="btnDownload" type="button">导出 PNG</button>
+        </div>
+      </header>
+
+      <main class="main">
+        <section class="left">
+          <div class="panel">
+            <div id="padTitle" class="panelTitle">写字区</div>
+            <canvas id="pad" class="canvas"></canvas>
+            <div id="padHint" class="hint"></div>
+          </div>
+        </section>
+
+        <section class="right">
+          <div class="panel">
+            <div id="pageTitle" class="panelTitle">成品区</div>
+            <canvas id="page" class="canvas"></canvas>
+          </div>
+        </section>
+
+        <aside class="rules">
+          <div class="panel">
+            <div id="rulesTitle" class="panelTitle">规则</div>
+            <div id="rulesBody" class="rulesBody"></div>
+            <div id="rulesTip" class="hint"></div>
+          </div>
+        </aside>
+      </main>
+
+      <footer class="footer">
+        <div id="hud" class="hud" aria-live="polite"></div>
+      </footer>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
